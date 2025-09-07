@@ -1,0 +1,245 @@
+@font-face {
+  font-family: norse-bold;
+  src: url(../fonts/Norse-Bold.otf);
+}
+
+/* * {
+  border: 1px dashed cornflowerblue;
+} */
+
+/* || VARIABLES */
+
+:root {
+  /* || FONTS */
+
+  --FF: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+
+  /* || COLORS */
+
+  --BLACK-COLOR: #000;
+  --GREY-COLOR: #888888;
+  --BGCOLOR-RIGHT: #ececec;
+  --BGCOLOR-FORM: #FFF;
+  --BORDER-COLOR:#E5E7EB;
+  --BTN-ACCOUNT-BGCOLOR: #596D48;
+  --HEADER-BGCOLOR: rgba(000, 000, 000, 0.5);
+  --HIGHLIGHT-COLOR: rgb(59, 116, 215);
+  --INVALID-COLOR: red;
+  --WHITE-COLOR: #FFF;
+  
+  /* || BORDERS */
+  --BORDER-INVALID: 1.5px solid var(--INVALID-COLOR);
+  --BORDER-RADIUS: 5px;
+  --BORDER-SELECTED: 1.5px solid var(--HIGHLIGHT-COLOR);
+  --BORDERS: 1.5px solid var(--BORDER-COLOR);
+
+  /* || STANDARD PADDING */
+
+
+
+  /* || STANDARD MARGIN */
+
+  --MARGIN: clamp(1.8rem, 2.8vh, 2.2em);
+
+}
+
+/* || UTILITY CLASSES */
+.offscreen {
+    position: absolute;
+    left: -1000px;
+}
+
+
+/*  || GENERAL STYLES */
+
+body {
+  height: 100vh;
+}
+
+main {
+  --width-left: calc(1/3 * 100vw);
+  display: flex;
+  font-family: var(--FF);
+}
+
+/* || LEFT SECTION */
+
+.left {
+  background: center / cover no-repeat url("../img/halie-west-25xggax4bSA-unsplash.jpg");
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: var(--width-left);
+ 
+}
+
+.left--header {
+  background-color: var(--HEADER-BGCOLOR);
+  display: flex;
+  height: 80px;
+  justify-content: center;
+  margin-top: 20vh; 
+  padding: 7px;
+  width: 100%;
+}
+
+.left--header--logo {
+  height: 100%;      /* makes it fill the header height */
+  width: auto;       /* keeps proportions */
+  object-fit: contain; /* prevents distortion */
+  display: block;    /* removes weird inline spacing */
+}
+
+
+.left--header--h1 {
+  align-self: center;
+  color: white;
+  font-family: norse-bold, sans-serif;
+  font-size: 3rem;
+}
+
+.left--footer {
+  color: white;
+  font-family:var(--FF);
+  font-size: 0.7rem;
+  font-weight: lighter;
+  margin-bottom: 20px;
+  margin-top: auto;
+  text-align: center;
+}
+
+
+.left--footer a {
+  color: white;
+}
+
+.left--footer a:hover {
+    color: red;
+}
+
+
+/* || RIGHT SECTION */
+
+.right h2,
+.rigth h3,
+.form__div h3,
+.account__form p,
+.btn-submit,
+.account-ask {
+  margin-left: var(--MARGIN);
+}
+
+.right h2,
+.right h3,
+.form__div h3 {
+  font-size: 1.3rem;
+  letter-spacing: -1px;
+}
+
+
+.right {
+  background: var(--BGCOLOR-RIGHT);
+  height: 100vh;
+  overflow-y: scroll;
+  width: calc(100vw - var(--width-left));
+} 
+
+.right--title-h2 {
+  
+  margin-top: 100px;
+  width: calc(90vw - var(--width-left));
+}
+
+.right--title-h3 {
+  margin-top: 30px;
+}
+
+/* .form__div {
+} */
+
+.account__fieldset {
+  display: flex;
+  flex-direction: column;
+  margin: 50px 0px 20px;
+  padding: 20px 100px 20px 0px;
+  box-shadow: 0 2px 5px var(--GREY-COLOR);
+  background-color: var(--BGCOLOR-FORM);  
+  
+}
+
+.fieldset__inputs {
+  display: grid;
+  gap: 15px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.account__p {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form__div h3 {
+  margin-bottom: 20px;
+} 
+
+label {
+  font-size: 0.7rem;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+input {
+  border: var(--BORDERS);
+  border-radius: var(--BORDER-RADIUS);
+  padding: 3px 8px;
+}
+
+input:focus {
+  border: var(--BORDER-SELECTED);
+    box-shadow: 1px 1px 3px var(--GREY-COLOR);
+}
+
+/* input:invalid:not(:focus):not(:placeholder-shown) {
+  border: var(--BORDER-INVALID);
+}  */
+
+.account__input:user-invalid {
+  border: var(--BORDER-INVALID);
+}
+
+/* || BUTTON */
+
+.btn-submit {
+  background-color: var(--BTN-ACCOUNT-BGCOLOR);
+  padding: 10px;
+  width: 200px;
+  border-radius: 5px;
+  color: var(--WHITE-COLOR);
+  font-weight: bold;
+  font-size: 0.8rem;
+  box-shadow: 2px 2px 5px var(--GREY-COLOR);
+  margin-top: 15px;
+}
+
+.btn-submit:hover {
+  background-color: var(--HIGHLIGHT-COLOR);
+  cursor: pointer;
+} 
+
+.btn-submit:active {
+  transform: scale(0.98);
+}
+
+.account-ask {
+  font-size: 0.8rem;
+  margin-top: 20px;
+  margin-bottom: 50px;
+  font-weight: 500;
+}
+
+.account-ask a {
+  font-weight: 600;
+  color: var(--BTN-ACCOUNT-BGCOLOR);
+}
